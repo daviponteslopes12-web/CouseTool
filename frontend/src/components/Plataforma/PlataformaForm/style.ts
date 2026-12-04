@@ -21,7 +21,7 @@ export const FormTitulo = styled.h2`
     margin: 0 0 24px;
 
     color: ${({ theme }) => theme.cores.titulo};
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 600;
 `;
 
@@ -72,7 +72,7 @@ export const Botao = styled.button`
     border: none;
     border-radius: 8px;
 
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 600;
 
     cursor: pointer;

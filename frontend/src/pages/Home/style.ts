@@ -37,7 +37,7 @@ export const Destaque = styled.span`
 
 export const Subtitulo = styled.p`
     max-width: 820px;
-    margin: 24px auto 0;
+    margin: 26px auto 0;
 
     color: ${({ theme }) => theme.cores.texto};
     font-size: 20px;

@@ -4,7 +4,7 @@ export const light = {
         navbar: '#FEFEFF',
 
         titulo: '#0F172A',
-        texto: '#A1A4B1',
+        texto: '#898a8c',
 
         primaria: '#2563EB',
         borda: '#E2E8F0',
