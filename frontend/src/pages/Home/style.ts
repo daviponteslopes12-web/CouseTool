@@ -47,3 +47,18 @@ export const Subtitulo = styled.p`
         font-size: 16px;
     }
 `;
+
+export const Estatisticas = styled.section`
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    width: 100%;
+    max-width: 820px;
+
+    margin: 32px auto 0;
+
+    @media (max-width: 750px) {
+        grid-template-columns: 1fr;
+    }
+`;

@@ -1,26 +1,48 @@
 import { useCallback, useEffect, useState } from 'react';
+import { FaBookOpen, FaCheckCircle, FaClock } from 'react-icons/fa';
 
+//Componentes
 import Navbar from '../../components/Navbar';
 import PlataformaForm from '../../components/Plataforma/PlataformaForm';
 import PlataformaList from '../../components/Plataforma/PlataformaList';
+import StatusCard from '../../components/StatusCard';
 
+//Services
 import { apiPlataforma } from '../../services/apiPlataforma';
-import type { PlataformaComCursos } from '../../types/plataforma.types';
+import { apiCurso } from '../../services/apiCurso';
 
+//Types
+import type { PlataformaComCursos } from '../../types/plataforma.types';
+import type { CursoComPlataforma } from '../../types/curso.types';
+
+//Utils
 import { alerta } from '../../utils/alertas';
 import { obterMensagemErro } from '../../utils/obterMensagemErro';
 
+//Styles
 import {
     HomeContainer,
     Conteudo,
     Introducao,
     Titulo,
     Destaque,
-    Subtitulo
+    Subtitulo,
+    Estatisticas,
 } from './style';
 
 function Home() {
     const [plataformas, setPlataformas] = useState<PlataformaComCursos[]>([]);
+    const [cursos, setCursos] = useState<CursoComPlataforma[]>([]);
+
+    const totalCursos = cursos.length;
+
+    const cursosConcluidos = cursos.filter(
+        (curso) => curso.status === 'concluido'
+    ).length;
+
+    const cursosEmProgresso = cursos.filter(
+        (curso) => curso.status === 'em_progresso'
+    ).length;
 
     const carregarPlataformas = useCallback(() => {
         apiPlataforma.Listar()
@@ -37,15 +59,36 @@ function Home() {
             });
     }, []);
 
-    useEffect(() => {
-        carregarPlataformas();
-    }, [carregarPlataformas]);
+    const carregarCursos = useCallback(() => {
+        apiCurso.Listar()
+            .then((resultado) => {
+                setCursos(resultado);
+            })
+            .catch((error) => {
+                alerta.erro(
+                    obterMensagemErro(
+                        error,
+                        'Não foi possível carregar os cursos.'
+                    )
+                );
+            });
+    }, []);
 
     const removerPlataforma = (id: number) => {
         setPlataformas((atuais) =>
             atuais.filter((plataforma) => plataforma.id !== id)
         );
     };
+
+    // UseEffects
+    useEffect(() => {
+        carregarPlataformas();
+    }, [carregarPlataformas]);
+
+    useEffect(() => {
+        carregarCursos();
+    }, [carregarCursos]);
+
 
     return (
         <HomeContainer>
@@ -69,6 +112,26 @@ function Home() {
                     plataformas={plataformas}
                     onDesativada={removerPlataforma}
                 />
+
+                <Estatisticas>
+                    <StatusCard
+                        titulo="Cursos adicionados"
+                        quantidade={totalCursos}
+                        Icone={FaBookOpen}
+                    />
+
+                    <StatusCard
+                        titulo="Concluídos"
+                        quantidade={cursosConcluidos}
+                        Icone={FaCheckCircle}
+                    />
+
+                    <StatusCard
+                        titulo="Em progresso"
+                        quantidade={cursosEmProgresso}
+                        Icone={FaClock}
+                    />
+                </Estatisticas>
             </Conteudo>
         </HomeContainer>
     );
