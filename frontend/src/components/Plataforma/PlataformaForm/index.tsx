@@ -12,7 +12,11 @@ import {
     Botao
 } from './style';
 
-function PlataformaForm() {
+interface PlataformaFormProps {
+    onAdicionada: () => void;
+}
+
+function PlataformaForm({ onAdicionada }: PlataformaFormProps) {
     const [url, setUrl] = useState('');
     const [carregando, setCarregando] = useState(false);
 
@@ -29,8 +33,10 @@ function PlataformaForm() {
 
             await apiPlataforma.Criar(url.trim());
 
-            alerta.sucesso('Plataforma adicionada com sucesso!');
             setUrl('');
+            onAdicionada();
+
+            alerta.sucesso('Plataforma adicionada com sucesso!');
         } catch (error) {
             alerta.erro(
                 obterMensagemErro(error, 'Não foi possível adicionar a plataforma.')
