@@ -36,7 +36,7 @@ export const Filtro = styled.button<FiltroProps>`
     border: 1px solid ${({ theme }) => theme.cores.borda};
     border-radius: 20px;
 
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
 
     cursor: pointer;
@@ -69,7 +69,7 @@ export const BotaoPlataforma = styled.a`
     border-radius: 22px;
     text-decoration: none;
 
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
 
     transition: background-color 0.2s ease;
@@ -107,4 +107,53 @@ export const Descricao = styled.span`
     color: #898A8C;
     font-size: 13px;
     font-weight: 500;
+`;
+
+export const EstadoVazio = styled.section`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 160px;
+    text-align: center;
+`;
+
+export const IconeVazio = styled.div`
+    color: #A1A4B1;
+
+    svg {
+        font-size: 60px;
+    }
+`;
+
+export const MensagemVazia = styled.p`
+    margin: 20px 0 22px;
+
+    color: #898A8C;
+    font-size: 22px;
+    font-weight: 800;
+`;
+
+export const BotaoAdicionarPrimeiroCurso = styled.button`
+    padding: 10px 24px;
+
+    color: #FFFFFF;
+    background-color: ${({ theme }) => theme.cores.primaria};
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        background-color: #1D4ED8;
+        transform: translateY(-2px);
+    }
 `;

@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { FaArrowLeft } from 'react-icons/fa';
+import { FaArrowLeft, FaPlus } from 'react-icons/fa';
 
 import logoCourseTool from '../../assets/logoCourseTool.png';
 
@@ -12,7 +12,8 @@ import {
     EstatisticasContainer,
     Estatistica,
     Numero,
-    Descricao
+    Descricao,
+    BotaoAdicionarCurso,
 } from './style';
 
 interface NavbarProps {
@@ -62,7 +63,13 @@ function Navbar({ estatisticas }: NavbarProps) {
                             <Numero>{estatisticas.emProgresso}</Numero>
                             <Descricao>em progresso</Descricao>
                         </Estatistica>
+
+                        <BotaoAdicionarCurso type="button">
+                            <FaPlus />
+                            Curso
+                        </BotaoAdicionarCurso>
                     </EstatisticasContainer>
+
                 )}
             </NavbarContent>
         </NavbarContainer>

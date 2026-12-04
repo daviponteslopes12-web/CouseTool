@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { FaGraduationCap } from 'react-icons/fa';
+import { LuArrowUpRight } from 'react-icons/lu';
 
 import Navbar from '../../components/Navbar';
 
@@ -16,7 +18,11 @@ import {
     Conteudo,
     FiltrosContainer,
     Filtro,
-    BotaoPlataforma
+    BotaoPlataforma,
+    BotaoAdicionarPrimeiroCurso,
+    EstadoVazio,
+    IconeVazio,
+    MensagemVazia
 } from './style';
 
 function Dashboard() {
@@ -36,6 +42,14 @@ function Dashboard() {
             (curso) => curso.status === 'em_progresso'
         ).length
     };
+
+    const cursosFiltrados = cursos.filter((curso) => {
+        if (plataformaSelecionada === null) {
+            return true;
+        }
+
+        return curso.id_plataforma === plataformaSelecionada;
+    });
 
     const carregarPlataformas = useCallback(() => {
         apiPlataforma.Listar()
@@ -77,10 +91,10 @@ function Dashboard() {
         (plataforma) => plataforma.id === plataformaSelecionada
     );
 
-   // const abrirPlataforma = () => {
-   //     if (plataformaAtual) {
-   //         window.open(plataformaAtual.url, '_blank', 'noopener,noreferrer');
-   //     }
+    // const abrirPlataforma = () => {
+    //     if (plataformaAtual) {
+    //         window.open(plataformaAtual.url, '_blank', 'noopener,noreferrer');
+    //     }
     // };
 
     useEffect(() => {
@@ -121,8 +135,24 @@ function Dashboard() {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        ↗ {plataformaAtual.nome}
+                        <LuArrowUpRight fontSize={22}/> {plataformaAtual.nome}
                     </BotaoPlataforma>
+                )}
+
+                {cursosFiltrados.length === 0 && (
+                    <EstadoVazio>
+                        <IconeVazio>
+                            <FaGraduationCap />
+                        </IconeVazio>
+
+                        <MensagemVazia>
+                            Nenhum curso adicionado ainda.
+                        </MensagemVazia>
+
+                        <BotaoAdicionarPrimeiroCurso type="button">
+                            Adicionar primeiro curso
+                        </BotaoAdicionarPrimeiroCurso>
+                    </EstadoVazio>
                 )}
             </Conteudo>
         </DashboardContainer>

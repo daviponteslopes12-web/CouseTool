@@ -101,3 +101,33 @@ export const BotaoVoltar = styled.button`
         font-size: 13px;
     }
 `;
+
+export const BotaoAdicionarCurso = styled.button`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 22px;
+
+    color: #FFFFFF;
+    background-color: ${({ theme }) => theme.cores.primaria};
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: #1D4ED8;
+    }
+
+    svg {
+        font-size: 12px;
+    }
+`;
