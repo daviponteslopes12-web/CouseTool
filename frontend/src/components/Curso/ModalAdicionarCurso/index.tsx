@@ -1,0 +1,239 @@
+import { useState, type FormEvent } from 'react';
+import { FaTimes, FaLink } from 'react-icons/fa';
+
+import type { PlataformaComCursos } from '../../../types/plataforma.types';
+import UploadArea from '../../UploadArea';
+
+import {
+    Sobreposicao,
+    ModalContainer,
+    ModalCabecalho,
+    ModalTitulo,
+    BotaoFechar,
+    ModalConteudo,
+    CampoGrupo,
+    Label,
+    Select,
+    Input,
+    LinkContainer,
+    BotaoLink,
+    StatusContainer,
+    BotaoStatus,
+    CampoProgresso,
+    InputProgresso,
+    Sufixo,
+    CampoDescricao,
+    ModalRodape,
+    BotaoCancelar,
+    BotaoSalvar
+} from './style';
+
+interface ModalAdicionarCursoProps {
+    plataformas: PlataformaComCursos[];
+    onClose: () => void;
+}
+
+type StatusCurso = 'em_progresso' | 'concluido';
+
+function ModalAdicionarCurso({
+    plataformas,
+    onClose
+}: ModalAdicionarCursoProps) {
+    const [idPlataforma, setIdPlataforma] = useState('');
+    const [nome, setNome] = useState('');
+    const [url, setUrl] = useState('');
+    const [status, setStatus] = useState<StatusCurso>('em_progresso');
+    const [progresso, setProgresso] = useState('0');
+    const [dataConclusao, setDataConclusao] = useState('');
+    const [certificado, setCertificado] = useState<File | null>(null);
+    const [descricao, setDescricao] = useState('');
+
+    const salvarCurso = (evento: FormEvent<HTMLFormElement>) => {
+        evento.preventDefault();
+
+        // A integração com o backend será implementada posteriormente.
+    };
+
+    return (
+        <Sobreposicao onMouseDown={onClose}>
+            <ModalContainer onMouseDown={(evento) => evento.stopPropagation()}>
+                <ModalCabecalho>
+                    <ModalTitulo>Adicionar Curso</ModalTitulo>
+
+                    <BotaoFechar
+                        type="button"
+                        onClick={onClose}
+                        aria-label="Fechar modal"
+                    >
+                        <FaTimes />
+                    </BotaoFechar>
+                </ModalCabecalho>
+
+                <form onSubmit={salvarCurso}>
+                    <ModalConteudo>
+                        <CampoGrupo>
+                            <Label htmlFor="plataforma">Plataforma</Label>
+
+                            <Select
+                                id="plataforma"
+                                value={idPlataforma}
+                                onChange={(evento) =>
+                                    setIdPlataforma(evento.target.value)
+                                }
+                                required
+                            >
+                                <option value="" disabled>
+                                    Selecione uma plataforma
+                                </option>
+
+                                {plataformas.map((plataforma) => (
+                                    <option
+                                        key={plataforma.id}
+                                        value={plataforma.id}
+                                    >
+                                        {plataforma.nome}
+                                    </option>
+                                ))}
+                            </Select>
+                        </CampoGrupo>
+
+                        <CampoGrupo>
+                            <Label htmlFor="nome">Nome do curso</Label>
+
+                            <Input
+                                id="nome"
+                                value={nome}
+                                onChange={(evento) => setNome(evento.target.value)}
+                                placeholder="Ex: Introdução ao React"
+                                required
+                            />
+                        </CampoGrupo>
+
+                        <CampoGrupo>
+                            <Label htmlFor="url">Link do curso (opcional)</Label>
+
+                            <LinkContainer>
+                                <Input
+                                    id="url"
+                                    type="url"
+                                    value={url}
+                                    onChange={(evento) => setUrl(evento.target.value)}
+                                    placeholder="https://..."
+                                />
+
+                                <BotaoLink
+                                    type="button"
+                                    disabled={!url.trim()}
+                                    onClick={() => window.open(
+                                        url,
+                                        '_blank',
+                                        'noopener,noreferrer'
+                                    )}
+                                    aria-label="Abrir link do curso"
+                                >
+                                    <FaLink />
+                                </BotaoLink>
+                            </LinkContainer>
+                        </CampoGrupo>
+
+                        <CampoGrupo>
+                            <Label>Status do curso</Label>
+
+                            <StatusContainer>
+                                <BotaoStatus
+                                    type="button"
+                                    $selecionado={status === 'em_progresso'}
+                                    onClick={() => setStatus('em_progresso')}
+                                >
+                                    Em Progresso
+                                </BotaoStatus>
+
+                                <BotaoStatus
+                                    type="button"
+                                    $selecionado={status === 'concluido'}
+                                    onClick={() => setStatus('concluido')}
+                                >
+                                    Concluído
+                                </BotaoStatus>
+                            </StatusContainer>
+                        </CampoGrupo>
+
+                        {status === 'em_progresso' ? (
+                            <CampoGrupo>
+                                <Label htmlFor="progresso">Progresso</Label>
+
+                                <CampoProgresso>
+                                    <InputProgresso
+                                        id="progresso"
+                                        type="number"
+                                        min="0"
+                                        max="100"
+                                        value={progresso}
+                                        onChange={(evento) =>
+                                            setProgresso(evento.target.value)
+                                        }
+                                    />
+
+                                    <Sufixo>%</Sufixo>
+                                </CampoProgresso>
+                            </CampoGrupo>
+                        ) : (
+                            <CampoGrupo>
+                                <Label htmlFor="dataConclusao">
+                                    Data de conclusão
+                                </Label>
+
+                                <Input
+                                    id="dataConclusao"
+                                    type="date"
+                                    value={dataConclusao}
+                                    onChange={(evento) =>
+                                        setDataConclusao(evento.target.value)
+                                    }
+                                    required
+                                />
+                            </CampoGrupo>
+                        )}
+
+                        <CampoGrupo>
+                            <Label>Certificado (opcional)</Label>
+
+                            <UploadArea
+                                arquivo={certificado}
+                                onChange={setCertificado}
+                            />
+                        </CampoGrupo>
+
+                        <CampoGrupo>
+                            <Label htmlFor="descricao">
+                                Descrição (opcional)
+                            </Label>
+
+                            <CampoDescricao
+                                id="descricao"
+                                value={descricao}
+                                onChange={(evento) =>
+                                    setDescricao(evento.target.value)
+                                }
+                                placeholder="Adicione uma descrição sobre o curso..."
+                                rows={4}
+                            />
+                        </CampoGrupo>
+                    </ModalConteudo>
+
+                    <ModalRodape>
+                        <BotaoCancelar type="button" onClick={onClose}>
+                            Cancelar
+                        </BotaoCancelar>
+
+                        <BotaoSalvar type="submit">
+                            Salvar Curso
+                        </BotaoSalvar>
+                    </ModalRodape>
+                </form>
+            </ModalContainer>
+        </Sobreposicao>
+    );
+}
+
+export default ModalAdicionarCurso;
