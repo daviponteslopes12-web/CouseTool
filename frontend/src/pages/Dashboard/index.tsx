@@ -1,9 +1,132 @@
+import { useCallback, useEffect, useState } from 'react';
+
+import Navbar from '../../components/Navbar';
+
+import { apiPlataforma } from '../../services/apiPlataforma';
+import { apiCurso } from '../../services/apiCurso';
+
+import type { PlataformaComCursos } from '../../types/plataforma.types';
+import type { CursoComPlataforma } from '../../types/curso.types';
+
+import { alerta } from '../../utils/alertas';
+import { obterMensagemErro } from '../../utils/obterMensagemErro';
+
+import {
+    DashboardContainer,
+    Conteudo,
+    FiltrosContainer,
+    Filtro,
+    BotaoPlataforma
+} from './style';
+
 function Dashboard() {
+    const [plataformas, setPlataformas] = useState<PlataformaComCursos[]>([]);
+    const [plataformaSelecionada, setPlataformaSelecionada] = useState<number | null>(null);
+    const [cursos, setCursos] = useState<CursoComPlataforma[]>([]);
+
+
+    const estatisticas = {
+        total: cursos.length,
+
+        concluidos: cursos.filter(
+            (curso) => curso.status === 'concluido'
+        ).length,
+
+        emProgresso: cursos.filter(
+            (curso) => curso.status === 'em_progresso'
+        ).length
+    };
+
+    const carregarPlataformas = useCallback(() => {
+        apiPlataforma.Listar()
+            .then((resultado) => {
+                setPlataformas(resultado);
+            })
+            .catch((error) => {
+                alerta.erro(
+                    obterMensagemErro(
+                        error,
+                        'Não foi possível carregar as plataformas.'
+                    )
+                );
+            });
+    }, []);
+
+    const carregarCursos = useCallback(() => {
+        apiCurso.Listar()
+            .then((resultado) => {
+                setCursos(resultado);
+            })
+            .catch((error) => {
+                alerta.erro(
+                    obterMensagemErro(
+                        error,
+                        'Não foi possível carregar os cursos.'
+                    )
+                );
+            });
+    }, []);
+
+
+    const totalCursos = plataformas.reduce(
+        (total, plataforma) => total + plataforma.quantidade_cursos,
+        0
+    );
+
+    const plataformaAtual = plataformas.find(
+        (plataforma) => plataforma.id === plataformaSelecionada
+    );
+
+   // const abrirPlataforma = () => {
+   //     if (plataformaAtual) {
+   //         window.open(plataformaAtual.url, '_blank', 'noopener,noreferrer');
+   //     }
+    // };
+
+    useEffect(() => {
+        carregarPlataformas();
+    }, [carregarPlataformas]);
+
+    useEffect(() => {
+        carregarCursos();
+    }, [carregarCursos]);
+
     return (
-        <>
-        <h1>PROVISÓRIO</h1>
-        </>
-    )
+        <DashboardContainer>
+            <Navbar estatisticas={estatisticas} />
+
+            <Conteudo>
+                <FiltrosContainer>
+                    <Filtro
+                        $selecionado={plataformaSelecionada === null}
+                        onClick={() => setPlataformaSelecionada(null)}
+                    >
+                        Todos ({totalCursos})
+                    </Filtro>
+
+                    {plataformas.map((plataforma) => (
+                        <Filtro
+                            key={plataforma.id}
+                            $selecionado={plataformaSelecionada === plataforma.id}
+                            onClick={() => setPlataformaSelecionada(plataforma.id)}
+                        >
+                            {plataforma.nome} ({plataforma.quantidade_cursos})
+                        </Filtro>
+                    ))}
+                </FiltrosContainer>
+
+                {plataformaAtual && (
+                    <BotaoPlataforma
+                        href={plataformaAtual.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        ↗ {plataformaAtual.nome}
+                    </BotaoPlataforma>
+                )}
+            </Conteudo>
+        </DashboardContainer>
+    );
 }
 
 export default Dashboard;

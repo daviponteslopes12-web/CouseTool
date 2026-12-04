@@ -34,4 +34,70 @@ export const Logo = styled.img`
     @media (max-width: 600px) {
         width: 150px;
     }
+`;export const EstatisticasContainer = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @media (max-width: 600px) {
+        gap: 10px;
+    }
+`;
+
+export const Estatistica = styled.div`
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+
+    white-space: nowrap;
+`;
+
+export const Numero = styled.span`
+    color: ${({ theme }) => theme.cores.titulo};
+    font-size: 18px;
+    font-weight: 800;
+`;
+
+export const Descricao = styled.span`
+    color: #898A8C;
+    font-size: 18px;
+    font-weight: 800;
+`;
+
+export const LogoContainer = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 24px;
+`;
+
+export const BotaoVoltar = styled.button`
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: ${({ theme }) => theme.cores.texto};
+    background-color: transparent;
+
+    border: 1px solid ${({ theme }) => theme.cores.borda};
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+    &:hover {
+        color: ${({ theme }) => theme.cores.primaria};
+        background-color: ${({ theme }) => theme.cores.superficieSecundaria};
+        border-color: ${({ theme }) => theme.cores.primaria};
+    }
+
+    svg {
+        font-size: 13px;
+    }
 `;

@@ -1,15 +1,69 @@
+import { useLocation, useNavigate } from 'react-router-dom';
+import { FaArrowLeft } from 'react-icons/fa';
+
 import logoCourseTool from '../../assets/logoCourseTool.png';
 
-import { NavbarContainer, NavbarContent, Logo } from './style';
+import {
+    NavbarContainer,
+    NavbarContent,
+    Logo,
+    BotaoVoltar,
+    LogoContainer,
+    EstatisticasContainer,
+    Estatistica,
+    Numero,
+    Descricao
+} from './style';
 
-function Navbar() {
+interface NavbarProps {
+    estatisticas?: {
+        total: number;
+        concluidos: number;
+        emProgresso: number;
+    };
+}
+
+function Navbar({ estatisticas }: NavbarProps) {
+    const navegar = useNavigate();
+    const localizacao = useLocation();
+
+    const estaNoDashboard = localizacao.pathname === '/dashboard';
+
     return (
         <NavbarContainer>
             <NavbarContent>
-                <Logo
-                    src={logoCourseTool}
-                    alt="CourseTool"
-                />
+                <LogoContainer>
+                    {estaNoDashboard && (
+                        <BotaoVoltar
+                            type="button"
+                            onClick={() => navegar('/')}
+                            aria-label="Voltar para Home"
+                        >
+                            <FaArrowLeft />
+                        </BotaoVoltar>
+                    )}
+
+                    <Logo src={logoCourseTool} alt="CourseTool" />
+                </LogoContainer>
+
+                {estaNoDashboard && estatisticas && (
+                    <EstatisticasContainer>
+                        <Estatistica>
+                            <Numero>{estatisticas.total}</Numero>
+                            <Descricao>cursos</Descricao>
+                        </Estatistica>
+
+                        <Estatistica>
+                            <Numero>{estatisticas.concluidos}</Numero>
+                            <Descricao>concluídos</Descricao>
+                        </Estatistica>
+
+                        <Estatistica>
+                            <Numero>{estatisticas.emProgresso}</Numero>
+                            <Descricao>em progresso</Descricao>
+                        </Estatistica>
+                    </EstatisticasContainer>
+                )}
             </NavbarContent>
         </NavbarContainer>
     );
