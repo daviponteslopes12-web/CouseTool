@@ -1,12 +1,12 @@
 import { ThemeProvider } from 'styled-components';
 
 import { temas } from './theme';
-import Home from './pages/Home';
+import AppRoutes from './routes';
 
 function App() {
     return (
         <ThemeProvider theme={temas.light}>
-            <Home />
+            <AppRoutes />
         </ThemeProvider>
     );
 }

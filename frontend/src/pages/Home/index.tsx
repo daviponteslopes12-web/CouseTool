@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FaBookOpen, FaCheckCircle, FaClock } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+import { FaArrowRight } from 'react-icons/fa';
 
 //Componentes
 import Navbar from '../../components/Navbar';
@@ -28,11 +30,14 @@ import {
     Destaque,
     Subtitulo,
     Estatisticas,
+    BotaoDashboard,
 } from './style';
 
 function Home() {
     const [plataformas, setPlataformas] = useState<PlataformaComCursos[]>([]);
     const [cursos, setCursos] = useState<CursoComPlataforma[]>([]);
+
+    const navegar = useNavigate();
 
     const totalCursos = cursos.length;
 
@@ -132,6 +137,10 @@ function Home() {
                         Icone={FaClock}
                     />
                 </Estatisticas>
+                <BotaoDashboard onClick={() => navegar('/dashboard')}>
+                    Abrir Dashboard
+                    <FaArrowRight />
+                </BotaoDashboard>
             </Conteudo>
         </HomeContainer>
     );

@@ -62,3 +62,42 @@ export const Estatisticas = styled.section`
         grid-template-columns: 1fr;
     }
 `;
+
+export const BotaoDashboard = styled.button`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 32px auto 0;
+    padding: 14px 28px;
+
+    color: #FFFFFF;
+    background-color: ${({ theme }) => theme.cores.primaria};
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        background-color: #1D4ED8;
+        transform: translateY(-2px);
+    }
+
+    svg {
+        font-size: 14px;
+        transition: transform 0.2s ease;
+    }
+
+    &:hover svg {
+        transform: translateX(4px);
+    }
+`;
