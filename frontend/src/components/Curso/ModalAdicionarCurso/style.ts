@@ -1,3 +1,4 @@
+
 import styled from 'styled-components';
 
 interface BotaoStatusProps {
@@ -21,8 +22,10 @@ export const Sobreposicao = styled.div`
 
 export const ModalContainer = styled.div`
     width: 100%;
-    max-width: 560px;
+    max-width: 600px;
     max-height: 90vh;
+    min-width: 0;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
@@ -40,6 +43,7 @@ export const ModalContainer = styled.div`
         flex-direction: column;
         flex: 1;
         min-height: 0;
+        min-width: 0;
         overflow: hidden;
     }
 `;
@@ -97,10 +101,13 @@ export const BotaoFechar = styled.button`
 export const ModalConteudo = styled.div`
     flex: 1;
     min-height: 0;
+    min-width: 0;
+    box-sizing: border-box;
 
     padding: 24px;
 
     overflow-y: auto;
+    overflow-x: hidden;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -113,6 +120,10 @@ export const CampoGrupo = styled.div`
     flex-direction: column;
     gap: 9px;
 
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
     margin-bottom: 22px;
 
     &:last-child {
@@ -122,7 +133,7 @@ export const CampoGrupo = styled.div`
 
 export const Label = styled.label`
     color: ${({ theme }) => theme.cores.titulo};
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
 `;
 
@@ -130,6 +141,7 @@ const estiloCampo = `
     width: 100%;
     min-width: 0;
     height: 44px;
+    box-sizing: border-box;
 
     padding: 0 13px;
 
@@ -140,7 +152,7 @@ const estiloCampo = `
     border-radius: 7px;
 
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
 
     transition: border-color 0.2s ease;
 
@@ -167,6 +179,13 @@ export const LinkContainer = styled.div`
     display: flex;
     align-items: center;
     gap: 9px;
+
+    width: 100%;
+    min-width: 0;
+
+    & > input {
+        flex: 1;
+    }
 `;
 
 export const BotaoLink = styled.button`
@@ -199,10 +218,14 @@ export const BotaoLink = styled.button`
 export const StatusContainer = styled.div`
     display: flex;
     gap: 10px;
+
+    width: 100%;
+    min-width: 0;
 `;
 
 export const BotaoStatus = styled.button<BotaoStatusProps>`
     flex: 1;
+    min-width: 0;
     height: 42px;
 
     color: ${({ $selecionado, theme }) =>
@@ -217,7 +240,7 @@ export const BotaoStatus = styled.button<BotaoStatusProps>`
     border-radius: 7px;
 
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
 
     cursor: pointer;
@@ -232,23 +255,37 @@ export const BotaoStatus = styled.button<BotaoStatusProps>`
 export const CampoProgresso = styled.div`
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
 `;
 
 export const InputProgresso = styled.input`
-    ${estiloCampo}
-    max-width: 130px;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+
+    accent-color: ${({ theme }) => theme.cores.primaria};
+
+    cursor: pointer;
 `;
 
 export const Sufixo = styled.span`
+    min-width: 42px;
+
     color: ${({ theme }) => theme.cores.texto};
     font-size: 15px;
     font-weight: 700;
+    text-align: right;
 `;
 
 export const CampoDescricao = styled.textarea`
     width: 100%;
-    min-height: 100px;
+    min-width: 0;
+    min-height: 120px;
+    box-sizing: border-box;
+
     padding: 12px 13px;
 
     resize: vertical;
@@ -260,7 +297,7 @@ export const CampoDescricao = styled.textarea`
     border-radius: 7px;
 
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
 
     &:focus {
         outline: none;
@@ -294,7 +331,7 @@ export const BotaoCancelar = styled.button`
     border-radius: 7px;
 
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
 
     cursor: pointer;
@@ -315,7 +352,7 @@ export const BotaoSalvar = styled.button`
     border-radius: 7px;
 
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
 
     cursor: pointer;

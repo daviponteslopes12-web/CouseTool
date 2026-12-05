@@ -1,8 +1,10 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import { FaGraduationCap } from 'react-icons/fa';
 import { LuArrowUpRight } from 'react-icons/lu';
 
 import Navbar from '../../components/Navbar';
+import ModalAdicionarCurso from '../../components/Curso/ModalAdicionarCurso';
 
 import { apiPlataforma } from '../../services/apiPlataforma';
 import { apiCurso } from '../../services/apiCurso';
@@ -29,7 +31,7 @@ function Dashboard() {
     const [plataformas, setPlataformas] = useState<PlataformaComCursos[]>([]);
     const [plataformaSelecionada, setPlataformaSelecionada] = useState<number | null>(null);
     const [cursos, setCursos] = useState<CursoComPlataforma[]>([]);
-
+    const [modalAberto, setModalAberto] = useState(false);
 
     const estatisticas = {
         total: cursos.length,
@@ -81,7 +83,6 @@ function Dashboard() {
             });
     }, []);
 
-
     const totalCursos = plataformas.reduce(
         (total, plataforma) => total + plataforma.quantidade_cursos,
         0
@@ -90,12 +91,6 @@ function Dashboard() {
     const plataformaAtual = plataformas.find(
         (plataforma) => plataforma.id === plataformaSelecionada
     );
-
-    // const abrirPlataforma = () => {
-    //     if (plataformaAtual) {
-    //         window.open(plataformaAtual.url, '_blank', 'noopener,noreferrer');
-    //     }
-    // };
 
     useEffect(() => {
         carregarPlataformas();
@@ -107,7 +102,10 @@ function Dashboard() {
 
     return (
         <DashboardContainer>
-            <Navbar estatisticas={estatisticas} />
+            <Navbar
+                estatisticas={estatisticas}
+                onAdicionarCurso={() => setModalAberto(true)}
+            />
 
             <Conteudo>
                 <FiltrosContainer>
@@ -135,7 +133,7 @@ function Dashboard() {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <LuArrowUpRight fontSize={22}/> {plataformaAtual.nome}
+                        <LuArrowUpRight fontSize={22} /> {plataformaAtual.nome}
                     </BotaoPlataforma>
                 )}
 
@@ -149,12 +147,22 @@ function Dashboard() {
                             Nenhum curso adicionado ainda.
                         </MensagemVazia>
 
-                        <BotaoAdicionarPrimeiroCurso type="button">
+                        <BotaoAdicionarPrimeiroCurso
+                            type="button"
+                            onClick={() => setModalAberto(true)}
+                        >
                             Adicionar primeiro curso
                         </BotaoAdicionarPrimeiroCurso>
                     </EstadoVazio>
                 )}
             </Conteudo>
+
+            {modalAberto && (
+                <ModalAdicionarCurso
+                    plataformas={plataformas}
+                    onClose={() => setModalAberto(false)}
+                />
+            )}
         </DashboardContainer>
     );
 }

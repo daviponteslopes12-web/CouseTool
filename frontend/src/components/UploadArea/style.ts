@@ -1,3 +1,4 @@
+
 import styled from 'styled-components';
 
 interface AreaUploadProps {
@@ -11,6 +12,8 @@ interface TextoSecundarioProps {
 
 export const UploadContainer = styled.div`
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 `;
 
 export const InputArquivo = styled.input`
@@ -21,7 +24,9 @@ export const AreaUpload = styled.div<AreaUploadProps>`
     position: relative;
 
     width: 100%;
+    min-width: 0;
     min-height: 185px;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
@@ -58,23 +63,22 @@ export const IconeUpload = styled.div`
 
 export const TextoUpload = styled.p`
     margin: 0;
-
     color: ${({ theme }) => theme.cores.texto};
     font-size: 15px;
     font-weight: 500;
+    text-align: center;
 `;
 
 export const TextoSecundario = styled.p<TextoSecundarioProps>`
     margin: 0;
-
     color: ${({ $erro }) => $erro ? '#DC2626' : '#A1A4B1'};
     font-size: 13px;
+    overflow-wrap: anywhere;
 `;
 
 export const ImagemPreview = styled.img`
     max-width: 100%;
     max-height: 220px;
-
     object-fit: contain;
     border-radius: 8px;
 `;
@@ -93,7 +97,6 @@ export const BotaoRemover = styled.button`
 
     color: #FFFFFF;
     background-color: #DC2626;
-
     border: none;
     border-radius: 50%;
 

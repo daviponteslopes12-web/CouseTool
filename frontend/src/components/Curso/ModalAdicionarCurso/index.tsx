@@ -1,3 +1,4 @@
+
 import { useState, type FormEvent } from 'react';
 import { FaTimes, FaLink } from 'react-icons/fa';
 
@@ -165,16 +166,17 @@ function ModalAdicionarCurso({
                                 <CampoProgresso>
                                     <InputProgresso
                                         id="progresso"
-                                        type="number"
+                                        type="range"
                                         min="0"
                                         max="100"
+                                        step="1"
                                         value={progresso}
                                         onChange={(evento) =>
                                             setProgresso(evento.target.value)
                                         }
                                     />
 
-                                    <Sufixo>%</Sufixo>
+                                    <Sufixo>{progresso}%</Sufixo>
                                 </CampoProgresso>
                             </CampoGrupo>
                         ) : (

@@ -1,3 +1,4 @@
+
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaPlus } from 'react-icons/fa';
 
@@ -22,9 +23,10 @@ interface NavbarProps {
         concluidos: number;
         emProgresso: number;
     };
+    onAdicionarCurso?: () => void;
 }
 
-function Navbar({ estatisticas }: NavbarProps) {
+function Navbar({ estatisticas, onAdicionarCurso }: NavbarProps) {
     const navegar = useNavigate();
     const localizacao = useLocation();
 
@@ -64,12 +66,14 @@ function Navbar({ estatisticas }: NavbarProps) {
                             <Descricao>em progresso</Descricao>
                         </Estatistica>
 
-                        <BotaoAdicionarCurso type="button">
+                        <BotaoAdicionarCurso
+                            type="button"
+                            onClick={onAdicionarCurso}
+                        >
                             <FaPlus />
                             Curso
                         </BotaoAdicionarCurso>
                     </EstatisticasContainer>
-
                 )}
             </NavbarContent>
         </NavbarContainer>
