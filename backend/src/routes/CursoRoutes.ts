@@ -1,10 +1,12 @@
 import { Router } from 'express';
 import { CursoController } from '../controllers/CursoController.js';
+import { uploadCertificado } from '../config/upload.js';
 
 const router = Router();
 const cursoController = new CursoController();
 
-router.post('/', (req, res, next) => cursoController.Criar(req, res, next));
+router.post('/', uploadCertificado.single('certificado'), (req, res, next) => cursoController.Criar(req, res, next)
+);
 
 router.get('/', (req, res, next) => cursoController.Listar(req, res, next));
 

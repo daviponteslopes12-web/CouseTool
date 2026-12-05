@@ -1,17 +1,35 @@
 import { Request, Response, NextFunction } from 'express';
 import { CursoService } from '../services/CursoService.js';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export class CursoController {
     constructor(
         private cursoService = new CursoService()
-    ) {}
+    ) { }
 
     Criar(req: Request, res: Response, next: NextFunction) {
         try {
-            const curso = this.cursoService.Criar(req.body);
+            const curso = this.cursoService.Criar({
+                ...req.body,
+                caminho_certificado: req.file
+                    ? `uploads/certificados/${req.file.filename}`
+                    : null
+            });
 
             return res.status(201).json({ curso });
         } catch (erro) {
+            if (req.file) {
+                const caminhoArquivo = path.resolve(
+                    'uploads/certificados',
+                    req.file.filename
+                );
+
+                if (fs.existsSync(caminhoArquivo)) {
+                    fs.unlinkSync(caminhoArquivo);
+                }
+            }
+
             next(erro);
         }
     }

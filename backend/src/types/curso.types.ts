@@ -23,6 +23,7 @@ export interface NovoCurso {
     status: StatusCurso;
     progresso?: number;
     data_conclusao?: string | null;
+    caminho_certificado?: string | null;
 }
 
 export interface AtualizarCurso {
@@ -33,6 +34,7 @@ export interface AtualizarCurso {
     status?: StatusCurso;
     progresso?: number;
     data_conclusao?: string | null;
+    caminho_certificado?: string | null;
 }
 
 export interface CursoComPlataforma extends Curso {

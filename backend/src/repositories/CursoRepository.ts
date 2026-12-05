@@ -19,9 +19,10 @@ export class CursoRepository {
                 url,
                 status,
                 progresso,
-                data_conclusao
+                data_conclusao,
+                caminho_certificado
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         `).run(
             dados.id_plataforma,
             dados.nome,
@@ -30,7 +31,8 @@ export class CursoRepository {
             dados.url ?? null,
             dados.status,
             dados.progresso ?? 0,
-            dados.data_conclusao ?? null
+            dados.data_conclusao ?? null,
+            dados.caminho_certificado ?? null
         );
 
         return db.prepare(`
@@ -87,7 +89,8 @@ export class CursoRepository {
             'url',
             'status',
             'progresso',
-            'data_conclusao'
+            'data_conclusao',
+            'caminho_certificado'
         ];
 
         const camposValidos = campos.filter(
