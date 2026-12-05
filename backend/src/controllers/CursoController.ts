@@ -12,6 +12,9 @@ export class CursoController {
         try {
             const curso = this.cursoService.Criar({
                 ...req.body,
+                id_plataforma: Number(req.body.id_plataforma),
+                carga_horaria: Number(req.body.carga_horaria),
+                progresso: Number(req.body.progresso),
                 caminho_certificado: req.file
                     ? `uploads/certificados/${req.file.filename}`
                     : null

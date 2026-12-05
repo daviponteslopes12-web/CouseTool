@@ -73,7 +73,7 @@ function ModalAdicionarCurso({
                 data_conclusao: status === 'concluido' ? dataConclusao : null
             };
 
-            await apiCurso.Criar(dados);
+            await apiCurso.Criar(dados, certificado);
 
             alerta.sucesso('Curso cadastrado com sucesso!');
             onClose();

@@ -8,8 +8,20 @@ import type {
 } from '../types/curso.types';
 
 export const apiCurso = {
-    Criar: async (dados: NovoCurso): Promise<Curso> => {
-        const resposta = await api.post<{ curso: Curso }>('/cursos', dados);
+    Criar: async (dados: NovoCurso, certificado: File | null): Promise<Curso> => {
+        const formData = new FormData();
+
+        Object.entries(dados).forEach(([chave, valor]) => {
+            if (valor !== undefined && valor !== null) {
+                formData.append(chave, String(valor));
+            }
+        });
+
+        if (certificado) {
+            formData.append('certificado', certificado);
+        }
+
+        const resposta = await api.post<{ curso: Curso }>('/cursos', formData);
 
         return resposta.data.curso;
     },

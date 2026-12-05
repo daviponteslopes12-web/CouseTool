@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import {
     FaCamera,
+    FaFilePdf,
     FaTimes
 } from 'react-icons/fa';
 
@@ -30,12 +31,31 @@ function UploadArea({ arquivo, onChange }: UploadAreaProps) {
     const selecionarArquivo = (file?: File) => {
         if (!file) return;
 
-        if (!['image/jpeg', 'image/png'].includes(file.type)) {
-            setErro('Selecione uma imagem JPG ou PNG.');
+        const tiposPermitidos = [
+            'application/pdf',
+            'image/jpeg',
+            'image/png'
+        ];
+
+        if (!tiposPermitidos.includes(file.type)) {
+            setErro('Selecione um arquivo PDF, JPG ou PNG.');
+            setPreview(null);
+            onChange(null);
+
+            if (inputRef.current) {
+                inputRef.current.value = '';
+            }
+
             return;
         }
 
         setErro('');
+
+        if (file.type === 'application/pdf') {
+            setPreview(null);
+            onChange(file);
+            return;
+        }
 
         const leitor = new FileReader();
 
@@ -66,7 +86,7 @@ function UploadArea({ arquivo, onChange }: UploadAreaProps) {
             <InputArquivo
                 ref={inputRef}
                 type="file"
-                accept="image/jpeg,image/png"
+                accept="application/pdf,image/jpeg,image/png"
                 onChange={(evento) =>
                     selecionarArquivo(evento.target.files?.[0])
                 }
@@ -74,7 +94,7 @@ function UploadArea({ arquivo, onChange }: UploadAreaProps) {
 
             <AreaUpload
                 $arrastando={arrastando}
-                $comArquivo={Boolean(arquivo && preview)}
+                $comArquivo={Boolean(arquivo)}
                 onClick={abrirSeletor}
                 onDragOver={(evento) => {
                     evento.preventDefault();
@@ -97,6 +117,16 @@ function UploadArea({ arquivo, onChange }: UploadAreaProps) {
             >
                 {preview ? (
                     <ImagemPreview src={preview} alt="Prévia do certificado" />
+                ) : arquivo ? (
+                    <>
+                        <IconeUpload>
+                            <FaFilePdf />
+                        </IconeUpload>
+
+                        <TextoUpload>
+                            Certificado PDF selecionado
+                        </TextoUpload>
+                    </>
                 ) : (
                     <>
                         <IconeUpload>
@@ -104,11 +134,11 @@ function UploadArea({ arquivo, onChange }: UploadAreaProps) {
                         </IconeUpload>
 
                         <TextoUpload>
-                            Clique ou arraste uma imagem
+                            Clique ou arraste um certificado
                         </TextoUpload>
 
                         <TextoSecundario>
-                            JPG, PNG
+                            PDF, JPG ou PNG
                         </TextoSecundario>
                     </>
                 )}
