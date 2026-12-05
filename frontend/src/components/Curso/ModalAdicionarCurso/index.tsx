@@ -3,7 +3,14 @@ import { useState, type FormEvent } from 'react';
 import { FaTimes, FaLink } from 'react-icons/fa';
 
 import type { PlataformaComCursos } from '../../../types/plataforma.types';
+import type { NovoCurso } from '../../../types/curso.types';
+
 import UploadArea from '../../UploadArea';
+
+import { apiCurso } from '../../../services/apiCurso';
+
+import { alerta } from '../../../utils/alertas';
+import { obterMensagemErro } from '../../../utils/obterMensagemErro';
 
 import {
     Sobreposicao,
@@ -48,11 +55,34 @@ function ModalAdicionarCurso({
     const [dataConclusao, setDataConclusao] = useState('');
     const [certificado, setCertificado] = useState<File | null>(null);
     const [descricao, setDescricao] = useState('');
+    const [cargaHoraria, setCargaHoraria] = useState('');
 
-    const salvarCurso = (evento: FormEvent<HTMLFormElement>) => {
+
+    const salvarCurso = async (evento: FormEvent<HTMLFormElement>) => {
         evento.preventDefault();
 
-        // A integração com o backend será implementada posteriormente.
+        try {
+            const dados: NovoCurso = {
+                id_plataforma: Number(idPlataforma),
+                nome: nome.trim(),
+                carga_horaria: Number(cargaHoraria),
+                descricao: descricao.trim() || null,
+                url: url.trim() || null,
+                status,
+                progresso: status === 'concluido' ? 100 : Number(progresso),
+                data_conclusao: status === 'concluido' ? dataConclusao : null
+            };
+
+            await apiCurso.Criar(dados);
+
+            alerta.sucesso('Curso cadastrado com sucesso!');
+            onClose();
+
+        } catch (error) {
+            alerta.erro(
+                obterMensagemErro(error, 'Não foi possível cadastrar o curso.')
+            );
+        }
     };
 
     return (
@@ -106,6 +136,21 @@ function ModalAdicionarCurso({
                                 value={nome}
                                 onChange={(evento) => setNome(evento.target.value)}
                                 placeholder="Ex: Introdução ao React"
+                                required
+                            />
+                        </CampoGrupo>
+
+                        <CampoGrupo>
+                            <Label htmlFor="cargaHoraria">Carga horária (horas)</Label>
+
+                            <Input
+                                id="cargaHoraria"
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={cargaHoraria}
+                                onChange={(evento) => setCargaHoraria(evento.target.value)}
+                                placeholder="Ex: 40"
                                 required
                             />
                         </CampoGrupo>
