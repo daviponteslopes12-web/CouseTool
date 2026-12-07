@@ -1,10 +1,10 @@
-
 import { useCallback, useEffect, useState } from 'react';
 import { FaGraduationCap } from 'react-icons/fa';
 import { LuArrowUpRight } from 'react-icons/lu';
 
 import Navbar from '../../components/Navbar';
 import ModalAdicionarCurso from '../../components/Curso/ModalAdicionarCurso';
+import CursoCard from '../../components/Curso/CursoCard';
 
 import { apiPlataforma } from '../../services/apiPlataforma';
 import { apiCurso } from '../../services/apiCurso';
@@ -24,7 +24,8 @@ import {
     BotaoAdicionarPrimeiroCurso,
     EstadoVazio,
     IconeVazio,
-    MensagemVazia
+    MensagemVazia,
+    CardsContainer
 } from './style';
 
 function Dashboard() {
@@ -32,6 +33,7 @@ function Dashboard() {
     const [plataformaSelecionada, setPlataformaSelecionada] = useState<number | null>(null);
     const [cursos, setCursos] = useState<CursoComPlataforma[]>([]);
     const [modalAberto, setModalAberto] = useState(false);
+    const [cursoEmEdicao, setCursoEmEdicao] = useState<CursoComPlataforma | null>(null);
 
     const estatisticas = {
         total: cursos.length,
@@ -53,35 +55,70 @@ function Dashboard() {
         return curso.id_plataforma === plataformaSelecionada;
     });
 
-    const carregarPlataformas = useCallback(() => {
-        apiPlataforma.Listar()
-            .then((resultado) => {
-                setPlataformas(resultado);
-            })
-            .catch((error) => {
-                alerta.erro(
-                    obterMensagemErro(
-                        error,
-                        'Não foi possível carregar as plataformas.'
-                    )
-                );
-            });
+    const carregarPlataformas = useCallback(async () => {
+        try {
+            const resultado = await apiPlataforma.Listar();
+            setPlataformas(resultado);
+        } catch (error) {
+            alerta.erro(
+                obterMensagemErro(
+                    error,
+                    'Não foi possível carregar as plataformas.'
+                )
+            );
+        }
     }, []);
 
-    const carregarCursos = useCallback(() => {
-        apiCurso.Listar()
-            .then((resultado) => {
-                setCursos(resultado);
-            })
-            .catch((error) => {
-                alerta.erro(
-                    obterMensagemErro(
-                        error,
-                        'Não foi possível carregar os cursos.'
-                    )
-                );
-            });
+    const carregarCursos = useCallback(async () => {
+        try {
+            const resultado = await apiCurso.Listar();
+            setCursos(resultado);
+        } catch (error) {
+            alerta.erro(
+                obterMensagemErro(
+                    error,
+                    'Não foi possível carregar os cursos.'
+                )
+            );
+        }
     }, []);
+
+    const editarCurso = (curso: CursoComPlataforma) => {
+        setCursoEmEdicao(curso);
+        setModalAberto(true);
+    };
+
+    const excluirCurso = async (id: number) => {
+        const curso = cursos.find((curso) => curso.id === id);
+
+        const confirmado = await alerta.confirmar(
+            'Excluir curso',
+            `Deseja realmente excluir o curso "${curso?.nome}"?`,
+            'Excluir'
+        );
+
+        if (!confirmado) return;
+
+        try {
+            await apiCurso.Excluir(id);
+
+            alerta.sucesso('Curso excluído com sucesso!');
+
+            await Promise.all([
+                carregarCursos(),
+                carregarPlataformas()
+            ]);
+        } catch (error) {
+            alerta.erro(
+                obterMensagemErro(error, 'Não foi possível excluir o curso.')
+            );
+        }
+    };
+
+    const adicionarCurso = () => {
+        setCursoEmEdicao(null);
+        setModalAberto(true);
+    };
 
     const totalCursos = plataformas.reduce(
         (total, plataforma) => total + plataforma.quantidade_cursos,
@@ -104,7 +141,7 @@ function Dashboard() {
         <DashboardContainer>
             <Navbar
                 estatisticas={estatisticas}
-                onAdicionarCurso={() => setModalAberto(true)}
+                onAdicionarCurso={adicionarCurso}
             />
 
             <Conteudo>
@@ -137,6 +174,19 @@ function Dashboard() {
                     </BotaoPlataforma>
                 )}
 
+                {cursosFiltrados.length > 0 && (
+                    <CardsContainer>
+                        {cursosFiltrados.map((curso) => (
+                            <CursoCard
+                                key={curso.id}
+                                curso={curso}
+                                onEditar={editarCurso}
+                                onExcluir={excluirCurso}
+                            />
+                        ))}
+                    </CardsContainer>
+                )}
+
                 {cursosFiltrados.length === 0 && (
                     <EstadoVazio>
                         <IconeVazio>
@@ -149,7 +199,7 @@ function Dashboard() {
 
                         <BotaoAdicionarPrimeiroCurso
                             type="button"
-                            onClick={() => setModalAberto(true)}
+                            onClick={adicionarCurso}
                         >
                             Adicionar primeiro curso
                         </BotaoAdicionarPrimeiroCurso>
@@ -159,8 +209,17 @@ function Dashboard() {
 
             {modalAberto && (
                 <ModalAdicionarCurso
+                    key={cursoEmEdicao?.id ?? 'novo'}
                     plataformas={plataformas}
-                    onClose={() => setModalAberto(false)}
+                    curso={cursoEmEdicao}
+                    onSuccess={() => {
+                        carregarCursos();
+                        carregarPlataformas();
+                    }}
+                    onClose={() => {
+                        setModalAberto(false);
+                        setCursoEmEdicao(null);
+                    }}
                 />
             )}
         </DashboardContainer>

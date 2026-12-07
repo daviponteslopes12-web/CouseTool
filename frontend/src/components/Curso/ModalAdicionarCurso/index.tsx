@@ -3,7 +3,11 @@ import { useState, type FormEvent } from 'react';
 import { FaTimes, FaLink } from 'react-icons/fa';
 
 import type { PlataformaComCursos } from '../../../types/plataforma.types';
-import type { NovoCurso } from '../../../types/curso.types';
+import type {
+    NovoCurso,
+    AtualizarCurso,
+    CursoComPlataforma
+} from '../../../types/curso.types';
 
 import UploadArea from '../../UploadArea';
 
@@ -38,49 +42,89 @@ import {
 
 interface ModalAdicionarCursoProps {
     plataformas: PlataformaComCursos[];
+    curso?: CursoComPlataforma | null;
     onClose: () => void;
+    onSuccess: () => void;
 }
 
 type StatusCurso = 'em_progresso' | 'concluido';
 
 function ModalAdicionarCurso({
     plataformas,
-    onClose
+    curso = null,
+    onClose,
+    onSuccess,
 }: ModalAdicionarCursoProps) {
-    const [idPlataforma, setIdPlataforma] = useState('');
-    const [nome, setNome] = useState('');
-    const [url, setUrl] = useState('');
-    const [status, setStatus] = useState<StatusCurso>('em_progresso');
-    const [progresso, setProgresso] = useState('0');
-    const [dataConclusao, setDataConclusao] = useState('');
+    const [idPlataforma, setIdPlataforma] = useState(
+        () => curso ? String(curso.id_plataforma) : ''
+    );
+
+    const [nome, setNome] = useState(() => curso?.nome ?? '');
+    const [url, setUrl] = useState(() => curso?.url ?? '');
+    const [status, setStatus] = useState<StatusCurso>(
+        () => curso?.status ?? 'em_progresso'
+    );
+
+    const [progresso, setProgresso] = useState(
+        () => String(curso?.progresso ?? 0)
+    );
+
+    const [dataConclusao, setDataConclusao] = useState(
+        () => curso?.data_conclusao?.slice(0, 10) ?? ''
+    );
+
     const [certificado, setCertificado] = useState<File | null>(null);
-    const [descricao, setDescricao] = useState('');
-    const [cargaHoraria, setCargaHoraria] = useState('');
+    const [descricao, setDescricao] = useState(() => curso?.descricao ?? '');
+    const [cargaHoraria, setCargaHoraria] = useState(
+        () => String(curso?.carga_horaria ?? '')
+    );
 
 
     const salvarCurso = async (evento: FormEvent<HTMLFormElement>) => {
         evento.preventDefault();
 
         try {
-            const dados: NovoCurso = {
-                id_plataforma: Number(idPlataforma),
-                nome: nome.trim(),
-                carga_horaria: Number(cargaHoraria),
-                descricao: descricao.trim() || null,
-                url: url.trim() || null,
-                status,
-                progresso: status === 'concluido' ? 100 : Number(progresso),
-                data_conclusao: status === 'concluido' ? dataConclusao : null
-            };
+            if (curso) {
+                const dados: AtualizarCurso = {
+                    nome: nome.trim(),
+                    carga_horaria: Number(cargaHoraria),
+                    descricao: descricao.trim() || null,
+                    url: url.trim() || null,
+                    status,
+                    progresso: status === 'concluido' ? 100 : Number(progresso),
+                    data_conclusao: status === 'concluido' ? dataConclusao : null
+                };
 
-            await apiCurso.Criar(dados, certificado);
+                await apiCurso.Atualizar(curso.id, dados);
 
-            alerta.sucesso('Curso cadastrado com sucesso!');
+                alerta.sucesso('Curso atualizado com sucesso!');
+            } else {
+                const dados: NovoCurso = {
+                    id_plataforma: Number(idPlataforma),
+                    nome: nome.trim(),
+                    carga_horaria: Number(cargaHoraria),
+                    descricao: descricao.trim() || null,
+                    url: url.trim() || null,
+                    status,
+                    progresso: status === 'concluido' ? 100 : Number(progresso),
+                    data_conclusao: status === 'concluido' ? dataConclusao : null
+                };
+
+                await apiCurso.Criar(dados, certificado);
+
+                alerta.sucesso('Curso cadastrado com sucesso!');
+            }
+            onSuccess();
             onClose();
 
         } catch (error) {
             alerta.erro(
-                obterMensagemErro(error, 'Não foi possível cadastrar o curso.')
+                obterMensagemErro(
+                    error,
+                    curso
+                        ? 'Não foi possível atualizar o curso.'
+                        : 'Não foi possível cadastrar o curso.'
+                )
             );
         }
     };
@@ -89,7 +133,7 @@ function ModalAdicionarCurso({
         <Sobreposicao onMouseDown={onClose}>
             <ModalContainer onMouseDown={(evento) => evento.stopPropagation()}>
                 <ModalCabecalho>
-                    <ModalTitulo>Adicionar Curso</ModalTitulo>
+                    <ModalTitulo>{curso ? "Editar Curso" : "Adicionar Curso"}</ModalTitulo>
 
                     <BotaoFechar
                         type="button"
@@ -108,6 +152,7 @@ function ModalAdicionarCurso({
                             <Select
                                 id="plataforma"
                                 value={idPlataforma}
+                                disabled={Boolean(curso)}
                                 onChange={(evento) =>
                                     setIdPlataforma(evento.target.value)
                                 }
@@ -242,14 +287,16 @@ function ModalAdicionarCurso({
                             </CampoGrupo>
                         )}
 
-                        <CampoGrupo>
-                            <Label>Certificado (opcional)</Label>
+                        {!curso && (
+                            <CampoGrupo>
+                                <Label>Certificado (opcional)</Label>
 
-                            <UploadArea
-                                arquivo={certificado}
-                                onChange={setCertificado}
-                            />
-                        </CampoGrupo>
+                                <UploadArea
+                                    arquivo={certificado}
+                                    onChange={setCertificado}
+                                />
+                            </CampoGrupo>
+                        )}
 
                         <CampoGrupo>
                             <Label htmlFor="descricao">
@@ -274,7 +321,7 @@ function ModalAdicionarCurso({
                         </BotaoCancelar>
 
                         <BotaoSalvar type="submit">
-                            Salvar Curso
+                            {curso ? "Salvar Alterações" : "Salvar Curso"}
                         </BotaoSalvar>
                     </ModalRodape>
                 </form>

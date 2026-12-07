@@ -157,3 +157,15 @@ export const BotaoAdicionarPrimeiroCurso = styled.button`
         transform: translateY(-2px);
     }
 `;
+
+export const CardsContainer = styled.div`
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+
+    margin-top: 24px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+`;
