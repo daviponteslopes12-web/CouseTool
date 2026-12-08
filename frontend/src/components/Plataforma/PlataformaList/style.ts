@@ -12,6 +12,11 @@ export const ListaContainer = styled.section`
     border-radius: 12px;
     box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
 
+
+    p {
+        color: ${({ theme }) => theme.cores.texto};
+    }
+
     @media (max-width: 600px) {
         padding: 24px;
     }

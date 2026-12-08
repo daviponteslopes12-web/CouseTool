@@ -5,7 +5,7 @@ import {
 } from 'react';
 
 import { ThemeProvider } from 'styled-components';
-import { temas } from './index';
+import { temas } from '../../theme/index';
 import { TemaContext } from './TemaContextBase';
 export type TemaAtual = 'light' | 'dark';
 

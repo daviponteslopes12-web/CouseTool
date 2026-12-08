@@ -130,12 +130,15 @@ function Dashboard() {
     );
 
     useEffect(() => {
-        carregarPlataformas();
-    }, [carregarPlataformas]);
+        async function carregarDados() {
+            await Promise.all([
+                carregarPlataformas(),
+                carregarCursos()
+            ]);
+        }
 
-    useEffect(() => {
-        carregarCursos();
-    }, [carregarCursos]);
+        carregarDados();
+    }, [carregarPlataformas, carregarCursos]);
 
     return (
         <DashboardContainer>
