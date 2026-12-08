@@ -46,7 +46,7 @@ export const Plataforma = styled.span`
     min-width: 0;
 
     color: ${({ theme }) => theme.cores.texto};
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 600;
 
     overflow: hidden;
@@ -62,7 +62,7 @@ export const Status = styled.span<StatusProps>`
     background-color: ${({ $concluido }) => $concluido ? '#DCFCE7' : '#DBEAFE'};
 
     border-radius: 20px;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
 `;
 
@@ -88,7 +88,7 @@ export const Nome = styled.h3`
     margin: 0;
 
     color: ${({ theme }) => theme.cores.titulo};
-    font-size: 16px;
+    font-size: 22px;
     font-weight: 700;
     line-height: 1.4;
 
@@ -110,7 +110,7 @@ export const ProgressoInformacoes = styled.div`
     gap: 8px;
 
     color: ${({ theme }) => theme.cores.texto};
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 500;
 `;
 
@@ -138,7 +138,7 @@ export const MensagemConclusao = styled.p`
     margin: 0;
 
     color: ${({ theme }) => theme.cores.sucesso};
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
 `;
 
@@ -177,6 +177,6 @@ export const BotaoAcao = styled.button<BotaoAcaoProps>`
     }
 
     svg {
-        font-size: 13px;
+        font-size: 16px;
     }
 `;

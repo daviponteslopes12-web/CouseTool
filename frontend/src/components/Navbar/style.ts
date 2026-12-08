@@ -131,3 +131,32 @@ export const BotaoAdicionarCurso = styled.button`
         font-size: 12px;
     }
 `;
+
+export const BotaoTema = styled.button`
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: ${({ theme }) => theme.cores.texto};
+    background-color: transparent;
+
+    border: 1px solid ${({ theme }) => theme.cores.borda};
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+    &:hover {
+        color: ${({ theme }) => theme.cores.primaria};
+        background-color: ${({ theme }) => theme.cores.superficieSecundaria};
+        border-color: ${({ theme }) => theme.cores.primaria};
+    }
+
+    svg {
+        font-size: 17px;
+    }
+`;

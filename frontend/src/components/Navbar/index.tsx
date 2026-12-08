@@ -1,6 +1,7 @@
 
 import { useLocation, useNavigate } from 'react-router-dom';
-import { FaArrowLeft, FaPlus } from 'react-icons/fa';
+import { FaArrowLeft, FaPlus, FaSun, FaMoon } from 'react-icons/fa';
+import { useTema } from '../../theme/useTema';
 
 import logoCourseTool from '../../assets/logoCourseTool.png';
 
@@ -15,6 +16,7 @@ import {
     Numero,
     Descricao,
     BotaoAdicionarCurso,
+    BotaoTema,
 } from './style';
 
 interface NavbarProps {
@@ -29,6 +31,7 @@ interface NavbarProps {
 function Navbar({ estatisticas, onAdicionarCurso }: NavbarProps) {
     const navegar = useNavigate();
     const localizacao = useLocation();
+    const { temaAtual, alternarTema } = useTema();
 
     const estaNoDashboard = localizacao.pathname === '/dashboard';
 
@@ -48,6 +51,19 @@ function Navbar({ estatisticas, onAdicionarCurso }: NavbarProps) {
 
                     <Logo src={logoCourseTool} alt="CourseTool" />
                 </LogoContainer>
+
+                <BotaoTema
+                    type="button"
+                    onClick={alternarTema}
+                    aria-label={temaAtual === 'light'
+                        ? 'Ativar modo escuro'
+                        : 'Ativar modo claro'}
+                    title={temaAtual === 'light'
+                        ? 'Ativar modo escuro'
+                        : 'Ativar modo claro'}
+                >
+                    {temaAtual === 'light' ? <FaMoon /> : <FaSun />}
+                </BotaoTema>
 
                 {estaNoDashboard && estatisticas && (
                     <EstatisticasContainer>
