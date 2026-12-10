@@ -51,3 +51,7 @@ npm run dev
 ```
 
 Abra no navegador o endereço mostrado pelo Vite no terminal (normalmente `http://localhost:5173`).
+
+## Pontos de Melhoria
+
+- Adicionar schemas zod para inputs de adicionar curso e plataforma

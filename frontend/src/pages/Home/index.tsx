@@ -85,6 +85,16 @@ function Home() {
         );
     };
 
+    const atualizarNomePlataforma = (id: number, novoNome: string) => {
+        setPlataformas((atuais) =>
+            atuais.map((plataforma) =>
+                plataforma.id === id
+                    ? { ...plataforma, nome: novoNome }
+                    : plataforma
+            )
+        );
+    };
+
     // UseEffects
     useEffect(() => {
         carregarPlataformas();
@@ -116,6 +126,7 @@ function Home() {
                 <PlataformaList
                     plataformas={plataformas}
                     onDesativada={removerPlataforma}
+                    onNomeAtualizado={atualizarNomePlataforma}
                 />
 
                 <Estatisticas>

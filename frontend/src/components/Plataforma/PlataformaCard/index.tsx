@@ -21,6 +21,7 @@ import {
 
 interface PlataformaCardProps {
     plataforma: PlataformaComCursos;
+    onNomeAtualizado: (id: number, novoNome: string) => void;
     onDesativada: (id: number) => void;
 }
 
@@ -37,6 +38,7 @@ function obterFavicon(url: string): string {
 
 function PlataformaCard({
     plataforma,
+    onNomeAtualizado,
     onDesativada
 }: PlataformaCardProps) {
     const [desativando, setDesativando] = useState(false);
@@ -80,7 +82,8 @@ function PlataformaCard({
             setSalvandoNome(true);
 
             await apiPlataforma.Atualizar(novoNome, plataforma.id);
-
+            onNomeAtualizado(plataforma.id, novoNome);
+            
             alerta.sucesso('Nome da plataforma atualizado!');
         } catch (error) {
             alerta.erro(

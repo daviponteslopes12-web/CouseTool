@@ -12,11 +12,13 @@ import {
 interface PlataformaListProps {
     plataformas: PlataformaComCursos[];
     onDesativada: (id: number) => void;
+    onNomeAtualizado: (id: number, novoNome: string) => void;
 }
 
 function PlataformaList({
     plataformas,
-    onDesativada
+    onDesativada,
+    onNomeAtualizado
 }: PlataformaListProps) {
     return (
         <ListaContainer>
@@ -32,6 +34,7 @@ function PlataformaList({
                             key={plataforma.id}
                             plataforma={plataforma}
                             onDesativada={onDesativada}
+                            onNomeAtualizado={onNomeAtualizado}
                         />
                     ))}
                 </Grid>
