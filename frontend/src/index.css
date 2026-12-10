@@ -5,3 +5,42 @@
 body {
     margin: 0;
 }
+
+/* Modal SweetAlert2 */
+.modal-coursetool {
+    border-radius: 14px !important;
+    padding: 28px !important;
+    font-family: 'Nunito', sans-serif !important;
+}
+
+.modal-coursetool .swal2-title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.modal-coursetool .swal2-html-container {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Botões */
+.modal-coursetool .swal2-actions {
+    gap: 10px;
+}
+
+.modal-coursetool .botao-confirmar,
+.modal-coursetool .botao-cancelar {
+    min-width: 110px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    transition: filter 0.2s ease;
+}
+
+.modal-coursetool .botao-confirmar:hover,
+.modal-coursetool .botao-cancelar:hover {
+    filter: brightness(0.9);
+}
