@@ -11,6 +11,8 @@ router.get('/', (req, res, next) => plataformaController.Listar(req, res, next))
 
 router.get('/:id', (req, res, next) => plataformaController.BuscarPorId(req, res, next));
 
+router.patch('/:id', (req, res, next) => plataformaController.Atualizar(req, res, next));
+
 router.patch('/desativar/:id', (req, res, next) => plataformaController.Desativar(req, res, next));
 
 export default router;

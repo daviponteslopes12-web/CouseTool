@@ -51,4 +51,17 @@ export class PlataformaController {
             next(erro);
         }
     }
+
+    Atualizar(req: Request, res: Response, next: NextFunction) {
+        try {
+            const { nome } = req.body;
+            const id = Number(req.params.id);
+
+            this.plataformaService.Atualizar(nome, id);
+
+            return res.sendStatus(200);
+        } catch (erro) {
+            next(erro);
+        }
+    }
 }

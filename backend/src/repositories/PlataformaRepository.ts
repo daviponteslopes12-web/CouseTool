@@ -77,4 +77,15 @@ export class PlataformaRepository {
 
         return resultado.changes > 0;
     }
+
+    Atualizar(nome: string, id: number) {
+
+        const resposta = db.prepare(`
+            UPDATE plataforma
+            SET nome = ?
+            WHERE id = ?
+        `).run(nome, id);
+
+        return resposta.changes > 0;
+    }
 }

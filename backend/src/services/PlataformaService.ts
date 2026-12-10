@@ -65,4 +65,19 @@ export class PlataformaService {
 
         this.plataformaRepository.Desativar(id);
     }
+
+    Atualizar(nome: string, id: number) {
+
+        if (!nome || !id) {
+            throw criarErro(400, "Parâmetros ausentes.");
+        }
+        
+        const plataforma = this.BuscarPorId(id);
+
+        if (!plataforma) {
+            throw criarErro(404, 'Plataforma não encontrada.');
+        }
+
+        return this.plataformaRepository.Atualizar(nome, id);
+    }
 }
