@@ -30,5 +30,9 @@ export const apiPlataforma = {
 
     Atualizar: async (nome: string, id: number) => {
         await api.patch(`/plataformas/${id}`, { nome });
+    },
+
+    Reativar: async (id: number): Promise<void> => {
+        await api.patch(`/plataformas/reativar/${id}`);
     }
 };
