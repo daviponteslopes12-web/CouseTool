@@ -4,15 +4,19 @@ import { PlataformaService } from '../services/PlataformaService.js';
 export class PlataformaController {
     constructor(
         private plataformaService = new PlataformaService()
-    ) {}
+    ) { }
 
     Criar(req: Request, res: Response, next: NextFunction) {
         try {
             const { url } = req.body;
 
-            const plataforma = this.plataformaService.Criar(url);
+            const resultado = this.plataformaService.Criar(url);
 
-            return res.status(201).json({ plataforma });
+            if ('tipo' in resultado) {
+                return res.status(409).json(resultado);
+            }
+
+            return res.status(201).json({ plataforma: resultado });
         } catch (erro) {
             next(erro);
         }
@@ -60,6 +64,18 @@ export class PlataformaController {
             this.plataformaService.Atualizar(nome, id);
 
             return res.sendStatus(200);
+        } catch (erro) {
+            next(erro);
+        }
+    }
+
+    Reativar(req: Request, res: Response, next: NextFunction) {
+        try {
+            const id = Number(req.params.id);
+
+            this.plataformaService.Reativar(id);
+
+            return res.sendStatus(204);
         } catch (erro) {
             next(erro);
         }

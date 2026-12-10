@@ -15,4 +15,6 @@ router.patch('/:id', (req, res, next) => plataformaController.Atualizar(req, res
 
 router.patch('/desativar/:id', (req, res, next) => plataformaController.Desativar(req, res, next));
 
+router.patch('/reativar/:id', (req, res, next) => plataformaController.Reativar(req, res, next));
+
 export default router;

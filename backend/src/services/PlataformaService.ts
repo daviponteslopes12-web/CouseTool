@@ -8,9 +8,13 @@ import type {
 export class PlataformaService {
     constructor(
         private plataformaRepository = new PlataformaRepository()
-    ) {}
+    ) { }
 
-    Criar(url: string): Plataforma {
+    Criar(url: string): Plataforma | {
+        tipo: 'reativacao_necessaria';
+        mensagem: string;
+        plataformaId: number;
+    } {
         if (!url || !url.trim()) {
             throw criarErro(400, 'A URL da plataforma é obrigatória.');
         }
@@ -38,6 +42,20 @@ export class PlataformaService {
             nome: nome.charAt(0).toUpperCase() + nome.slice(1),
             url: urlValidada.origin
         };
+
+        const plataformaExistente = this.plataformaRepository.BuscarPorUrl(dados.url);
+
+        if (plataformaExistente) {
+            if (plataformaExistente.ativa) {
+                throw criarErro(409, 'Esta plataforma já está cadastrada.');
+            }
+
+            return {
+                tipo: 'reativacao_necessaria',
+                mensagem: 'Esta plataforma já está cadastrada, mas está desativada.',
+                plataformaId: plataformaExistente.id
+            };
+        }
 
         return this.plataformaRepository.Criar(dados);
     }
@@ -71,7 +89,7 @@ export class PlataformaService {
         if (!nome || !id) {
             throw criarErro(400, "Parâmetros ausentes.");
         }
-        
+
         const plataforma = this.BuscarPorId(id);
 
         if (!plataforma) {
@@ -79,5 +97,15 @@ export class PlataformaService {
         }
 
         return this.plataformaRepository.Atualizar(nome, id);
+    }
+
+    Reativar(id: number): void {
+        const plataforma = this.BuscarPorId(id);
+
+        if (plataforma.ativa) {
+            throw criarErro(409, 'Esta plataforma já está ativa.');
+        }
+
+        this.plataformaRepository.Reativar(id);
     }
 }

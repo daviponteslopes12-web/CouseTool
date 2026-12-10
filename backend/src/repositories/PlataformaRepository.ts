@@ -88,4 +88,31 @@ export class PlataformaRepository {
 
         return resposta.changes > 0;
     }
+
+    BuscarPorUrl(url: string): Plataforma | undefined {
+        const plataforma = db.prepare(`
+        SELECT *
+        FROM plataforma
+        WHERE url = ?
+    `).get(url) as PlataformaBanco | undefined;
+
+        if (!plataforma) {
+            return undefined;
+        }
+
+        return {
+            ...plataforma,
+            ativa: Boolean(plataforma.ativa)
+        };
+    }
+
+    Reativar(id: number): boolean {
+        const resultado = db.prepare(`
+        UPDATE plataforma
+        SET ativa = 1
+        WHERE id = ? AND ativa = 0
+    `).run(id);
+
+        return resultado.changes > 0;
+    }
 }
