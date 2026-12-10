@@ -26,5 +26,9 @@ export const apiPlataforma = {
 
     Desativar: async (id: number): Promise<void> => {
         await api.patch(`/plataformas/desativar/${id}`);
+    },
+
+    Atualizar: async (nome: string, id: number) => {
+        await api.patch(`/plataformas/${id}`, { nome });
     }
 };

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaTimes } from 'react-icons/fa';
+import { FaTimes, FaCheck } from 'react-icons/fa';
 
 import type { PlataformaComCursos } from '../../../types/plataforma.types';
 import { alerta } from '../../../utils/alertas';
@@ -13,7 +13,10 @@ import {
     Informacoes,
     Nome,
     Quantidade,
-    BotaoDesativar
+    BotaoDesativar,
+    CampoNomeContainer,
+    CampoNome,
+    BotaoSalvar
 } from './style';
 
 interface PlataformaCardProps {
@@ -38,6 +41,10 @@ function PlataformaCard({
 }: PlataformaCardProps) {
     const [desativando, setDesativando] = useState(false);
     const [iconeIndisponivel, setIconeIndisponivel] = useState(false);
+    const [nome, setNome] = useState(plataforma.nome);
+    const [salvandoNome, setSalvandoNome] = useState(false);
+
+    const nomeAlterado = nome.trim() !== plataforma.nome;
 
     const desativarPlataforma = async () => {
         const confirmado = await alerta.confirmar(
@@ -64,6 +71,27 @@ function PlataformaCard({
         }
     };
 
+    const atualizarNome = async () => {
+        const novoNome = nome.trim();
+
+        if (!novoNome || !nomeAlterado) return;
+
+        try {
+            setSalvandoNome(true);
+
+            await apiPlataforma.Atualizar(novoNome, plataforma.id);
+
+            alerta.sucesso('Nome da plataforma atualizado!');
+        } catch (error) {
+            alerta.erro(
+                obterMensagemErro(error, 'Não foi possível atualizar o nome.')
+            );
+            setNome(plataforma.nome);
+        } finally {
+            setSalvandoNome(false);
+        }
+    };
+
     const favicon = obterFavicon(plataforma.url);
 
     return (
@@ -81,9 +109,28 @@ function PlataformaCard({
             </IconeContainer>
 
             <Informacoes>
-                <Nome title={plataforma.nome}>
-                    {plataforma.nome}
-                </Nome>
+                <CampoNomeContainer>
+                    <CampoNome
+                        type="text"
+                        value={nome}
+                        onChange={(e) => setNome(e.target.value)}
+                        title="Editar nome da plataforma"
+                        aria-label="Nome da plataforma"
+                        disabled={salvandoNome}
+                    />
+
+                    {nomeAlterado && (
+                        <BotaoSalvar
+                            type="button"
+                            onClick={atualizarNome}
+                            disabled={salvandoNome || !nome.trim()}
+                            title="Salvar novo nome"
+                            aria-label="Salvar novo nome"
+                        >
+                            <FaCheck />
+                        </BotaoSalvar>
+                    )}
+                </CampoNomeContainer>
 
                 <Quantidade>
                     {plataforma.quantidade_cursos}{' '}

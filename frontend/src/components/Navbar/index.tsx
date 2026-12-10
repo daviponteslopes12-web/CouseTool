@@ -1,7 +1,7 @@
 
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaPlus, FaSun, FaMoon } from 'react-icons/fa';
-import { useTema } from '../../theme/useTema';
+import { useTema } from '../../context/temaContext/useTema';
 
 import logoCourseTool from '../../assets/logoCourseTool.png';
 
